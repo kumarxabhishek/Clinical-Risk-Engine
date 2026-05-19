@@ -1,0 +1,24 @@
+model:
+  input_dim: 20
+  hidden_dims: [256, 128, 64]
+  dropout: 0.3
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+  epochs: 50
+  patience: 10
+
+paths:
+  raw_data: data/raw/patients.csv
+  processed_dir: data/processed/
+  checkpoint_dir: model/checkpoints/
+  scaler_path: model/checkpoints/scaler.pkl
+  background_data: model/checkpoints/shap_background.npy
+
+api:
+  host: 0.0.0.0
+  port: 8000
+
+shap:
+  background_samples: 100
+  top_k_factors: 3
